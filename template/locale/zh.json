@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "__TITLE_ZH__",
+    "description": "在消息输入框下方增加一个示例计数器小部件。发布前请改成对你插件功能的真实描述。",
+    "detail": "docs/DETAIL.md"
+  }
+}

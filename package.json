@@ -1,0 +1,34 @@
+{
+  "name": "dsh-plugin-react",
+  "version": "0.1.0",
+  "description": "Scaffold a DeepSeek Harness (DSH) web plugin with Vite + React/TSX that emits the ModuleLoader client bundle format.",
+  "type": "module",
+  "bin": {
+    "dsh-plugin-react": "bin.mjs"
+  },
+  "files": [
+    "bin.mjs",
+    "template"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "react",
+    "vite",
+    "scaffold",
+    "generator"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/esyion/dsh-plugin-react.git"
+  },
+  "bugs": {
+    "url": "https://github.com/esyion/dsh-plugin-react/issues"
+  },
+  "homepage": "https://github.com/esyion/dsh-plugin-react#readme",
+  "license": "MIT"
+}

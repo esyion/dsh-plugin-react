@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "__TITLE__",
+    "description": "Adds a demo counter chip below the message composer. Replace with a description of what your plugin really does.",
+    "detail": "docs/DETAIL.md"
+  }
+}
