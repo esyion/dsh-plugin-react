@@ -107,4 +107,4 @@ import 'dsh-plugin-react/bin.mjs'
 
 ## License
 
-MIT + NO CLAUDE License (MITNC-1.0)
+MIT
