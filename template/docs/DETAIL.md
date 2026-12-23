@@ -1,7 +1,7 @@
 # __TITLE__
 
 A DeepSeek Harness (DSH) web plugin built from the `dsh-plugin-react` template
-(Vite + React/TSX).
+(Vite + React 19/TSX).
 
 ## What it does
 
@@ -25,5 +25,5 @@ page. Click the chip to increment the counter.
 
 - The plugin renders inside one slot and keeps to its flow; it does not draw
   overlays over host controls.
-- React is provided by the host's shared module table; never bundle React into
+- React 19 is provided by the host's shared module table; never bundle React into
   `lib/client.js`.

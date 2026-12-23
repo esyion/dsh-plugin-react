@@ -15,12 +15,17 @@ import { PLUGIN_NAME } from './src/shared/constants'
  *   breaks hooks. They compile to `require("...")` calls resolved at runtime.
  * - banner/footer wrap the compiled module body into the lazy factory; the
  *   module body (CSS injection, component defs) only runs at materialization.
+ * - react-dom and react-dom/client are external too, so a plugin that mounts
+ *   its own portal/root uses the host's React 19 instance, never a copy.
  */
 export default defineConfig({
   plugins: [react()],
   build: {
     outDir: 'lib',
-    emptyOutDir: true,
+    // `lib/` may also hold your Host-side ESM modules (index.js imports them).
+    // Vite would otherwise wipe the folder on every build. Only client.js is
+    // written here; stale older builds are overwritten in place.
+    emptyOutDir: false,
     target: 'es2022',
     lib: {
       entry: 'src/client/main.tsx',
@@ -28,7 +33,7 @@ export default defineConfig({
       fileName: () => 'client.js',
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime'],
+      external: ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client'],
       output: {
         banner: [
           'window.__ModuleLoader__.load({',

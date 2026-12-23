@@ -1,0 +1,12 @@
+# Build-script approval for esbuild (its postinstall only validates the
+# platform binary it already fetched as an optional dependency).
+#
+# pnpm 11 REMOVED `onlyBuiltDependencies` (and the package.json `pnpm` field);
+# the setting is now `allowBuilds`. pnpm 10.26+ understands `allowBuilds` too,
+# so both forms are listed to cover 10.x users on older minors. Without an
+# approval pnpm fails the install with ERR_PNPM_IGNORED_BUILDS, which also
+# breaks `pnpm verify` (it re-runs install first).
+allowBuilds:
+  esbuild: true
+onlyBuiltDependencies:
+  - esbuild

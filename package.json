@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-react",
-  "version": "0.1.0",
-  "description": "Scaffold a DeepSeek Harness (DSH) web plugin with Vite + React/TSX that emits the ModuleLoader client bundle format.",
+  "version": "0.2.0",
+  "description": "Scaffold a DeepSeek Harness (DSH) web plugin with Vite + React 19/TSX that emits the ModuleLoader client bundle format.",
   "type": "module",
   "bin": {
     "dsh-plugin-react": "bin.mjs"

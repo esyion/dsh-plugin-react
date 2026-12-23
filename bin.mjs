@@ -49,8 +49,8 @@ Flags:
   -v, --version      print version
 
 Examples:
-  pnpm dlx dsh-plugin-react my-widget
-  npm exec --yes -- dsh-plugin-react my-widget --name @me/my-widget --title-zh "我的小组件"
+  pnpm dlx git+https://github.com/esyion/dsh-plugin-react.git my-widget
+  node bin.mjs my-widget --name @me/my-widget --title-zh "我的小组件"
 `
 
 const TEXT_TOKENS = {
@@ -60,6 +60,20 @@ const TEXT_TOKENS = {
   __TITLE_ZH__: null,
   __SLOT__: null,
 }
+/** Only these template files carry tokens; everything else is copied verbatim,
+ * so binary assets (icons, images) can be added to the template safely. */
+const TEXT_FILES = new Set([
+  'README.md',
+  'cordis.patch.yml',
+  'docs/DETAIL.md',
+  'index.js',
+  'locale/en.json',
+  'locale/zh.json',
+  'package.json',
+  'src/client/main.tsx',
+  'src/shared/constants.ts',
+  'vite.config.ts',
+])
 
 function parseArgs(argv) {
   const opts = { _: [], help: false, version: false, force: false }
@@ -118,6 +132,8 @@ async function renderTemplate(from, to, values) {
   await mkdir(path.dirname(to), { recursive: true })
   await cp(from, to, { recursive: true })
   await walk(to, async (file) => {
+    const relative = path.relative(to, file).split(path.sep).join('/')
+    if (!TEXT_FILES.has(relative)) return
     const text = await readFile(file, 'utf8')
     await writeFile(file, text.replace(/__(?:PKG_NAME|PLUGIN_ID|TITLE_ZH|TITLE|SLOT)__/g, (m) => values[m]))
   })
@@ -177,8 +193,10 @@ async function main() {
   ]
   if (slot !== 'conversation.composer.dock') {
     lines.push(
-      `Note: you chose slot "${slot}". Adjust "dsh.client.inject" in package.json`,
-      'if that slot is owned by a different client package.',
+      `Note: you chose slot "${slot}". Its registration options differ by slot kind:`,
+      'list slots need { id, order?, label? }, keyed slots need { key }. Read the',
+      "slot's registration with cordis_inspect (Client → Slots.listSubTree) and",
+      'adjust src/client/main.tsx.',
       '',
     )
   }
